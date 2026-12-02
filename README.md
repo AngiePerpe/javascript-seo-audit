@@ -28,3 +28,7 @@ See each skill's README for requirements, examples, and limitations. The JavaScr
 ## License
 
 Original code, skill instructions, reference text, and the included workbook are provided under the [MIT License](LICENSE). Keep the copyright and license notice when redistributing copies. Linked third-party resources remain subject to their own terms.
+
+## About the author
+
+Created by Angie Perperidou (AngiePerpe). [Connect with Angie on LinkedIn](https://www.linkedin.com/in/angieperpe/).
