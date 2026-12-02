@@ -1,6 +1,10 @@
 # JavaScript SEO Audit
 
-Use this skill with an AI assistant to work through the **JavaScript SEO Audit Manual, 2027 Edition**. It helps you understand the checks, review evidence, record findings, and write clear tickets for developers.
+Use this skill to make Claude or ChatGPT guide you through a JavaScript SEO audit while you work with the **JavaScript SEO Audit Manual, 2027 Edition (checklist)**.
+
+Follow the checklist to document your steps, see which tools you need, and understand how to use them. The skill helps you understand each check, review evidence, record findings, and write clear tickets for developers.
+
+The skill guides Claude or ChatGPT to help you record findings, priorities, and next steps in your checklist. This gives you a ready-made action plan to share with stakeholders and track developers’ progress.
 
 Created by Angie Perperidou ([@AngiePerpe](https://github.com/AngiePerpe)).
 
@@ -23,7 +27,9 @@ The checklist contains the checks, testing instructions, and space to record you
 
 The assistant guides you through it, one section at a time. It explains unfamiliar terms, helps interpret the evidence you provide, and helps you decide what needs fixing or further investigation. You do not need to read the entire manual before starting.
 
-The online checklist and the included Excel workbook are separate copies. Changes do not automatically carry over between them. The assistant can help update your own copy when it has spreadsheet access; otherwise, you record the results yourself.
+If Claude or ChatGPT has access to edit your checklist, it can record the findings directly. Otherwise, it provides the entries for you to add.
+
+The online checklist and the included Excel workbook are separate copies. Changes do not automatically carry over between them.
 
 ## Add the skill to your assistant
 
