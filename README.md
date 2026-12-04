@@ -31,6 +31,35 @@ If Claude or ChatGPT has access to edit your checklist, it can record the findin
 
 The online checklist and the included Excel workbook are separate copies. Changes do not automatically carry over between them.
 
+## A look inside the checklist
+
+Use these tabs alongside Claude or ChatGPT as you work through the audit. Click a screenshot to view it at full size.
+
+### Follow the audit checks
+
+The **Audit Checklist** tab shows what to check, how to test it, and what a passing result looks like. The skill guides you through those checks and helps explain the evidence.
+
+[![Audit Checklist tab showing the check IDs, testing steps, and pass criteria](docs/images/audit-checklist.png)](docs/images/audit-checklist.png)
+
+### Record findings and plan the work
+
+The **Findings** tab is where you record confirmed issues, expected results, evidence, priorities, and status. Claude or ChatGPT can help turn your findings into entries for this action plan. The row shown here is a fictional example, not a result from a real audit.
+
+[![Findings tab showing an example issue, expected result, evidence, priority, and status](docs/images/findings.png)](docs/images/findings.png)
+
+<details>
+<summary>See the tools and testing guidance</summary>
+
+The **Tools & Learning** tab explains which tools to use, how to use them, and the limitations to keep in mind when reading their results.
+
+[![Tools and Learning tab showing audit tools, instructions, limitations, and resource links](docs/images/tools-and-learning.png)](docs/images/tools-and-learning.png)
+
+</details>
+
+## Detailed guide
+
+I’m preparing a detailed guide on how to use the skill with the checklist. It will be published on [my Substack](https://angieperpe.substack.com/). I’ll add the article link here when it is ready.
+
 ## Add the skill to your assistant
 
 ### Claude on the web or desktop
@@ -95,3 +124,7 @@ Created by **Angie Perperidou (AngiePerpe)**. [Connect with me on LinkedIn](http
 The manual draws on Google's official JavaScript SEO documentation and Sitebulb's JavaScript SEO training. [See the sources](javascript-seo-audit/references/sources.md).
 
 Original code, skill instructions, reference text, and the included workbook are available under the [MIT License](LICENSE). You may use, modify, and redistribute them, including commercially, while retaining the copyright and license notice. Linked third-party resources keep their own terms.
+
+## If this helps you
+
+The skill and checklist are free. Use them, adapt them, and share them under the MIT license. If you find them useful, a link back to [my newsletter](https://angieperpe.substack.com/) is appreciated.
