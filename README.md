@@ -6,9 +6,9 @@ The manual contains 30 audit checks, step-by-step instructions, a glossary, tool
 
 ## Get the latest version
 
-- [Download the Skill ZIP](downloads/javascript-seo-audit.zip)
-- [Download the .skill package](downloads/javascript-seo-audit.skill)
-- [Download the Excel Audit Manual](javascript-seo-audit/assets/JavaScript_SEO_Audit_Manual_2027.xlsx)
+- [Download the updated Skill ZIP (V3)](downloads/javascript-seo-audit-v3.zip)
+- [Download the updated .skill package (V3)](downloads/javascript-seo-audit-v3.skill)
+- [Download the revised Excel Audit Manual (V3, no Google Drive links)](javascript-seo-audit/assets/JavaScript_SEO_Audit_Manual_2027_v3_No_Drive_Links.xlsx)
 - [Read the Skill instructions](javascript-seo-audit/SKILL.md)
 
 **Two ways to use it:**
@@ -21,7 +21,7 @@ Checks that cannot be completed stay **Needs review** or **Pending**. The Skill 
 
 ## Install in Claude
 
-1. Download the [Skill ZIP](downloads/javascript-seo-audit.zip).
+1. Download the [Skill ZIP (V3)](downloads/javascript-seo-audit-v3.zip).
 2. In a Claude environment that supports custom Skills, use its Skills upload setting to install the ZIP.
 3. Enable file creation/code execution if offered and if you want downloadable reports.
 4. Ask: **Use the JavaScript SEO Audit Skill to audit my website. Help me choose 4–5 representative URLs and ask what crawl or Search Console data I have.**
@@ -46,6 +46,8 @@ Initial HTML is not the same as the browser DOM or Google's rendered page. A Jav
 
 You do not need to know how to code for Mode 1. In Mode 2, automation depends on access to suitable tools and your approval to use them.
 
+The V3 workbook and Skill packages contain no Google Drive links. Earlier files remain available in GitHub as prior versions.
+
 ## Previous versions
 
 The earlier repository snapshot is retained in the [archive branch](https://github.com/AngiePerpe/javascript-seo-audit/tree/archive/pre-final-2026-12-31).
@@ -54,6 +56,6 @@ The earlier repository snapshot is retained in the [archive branch](https://gith
 
 Created by [Angie Perperidou](https://www.linkedin.com/in/angieperpe/). Find practical marketing guides at [What Works in Marketing](https://angieperpe.substack.com/).
 
-Technical references include [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) and [Sitebulb's JavaScript SEO training](https://sitebulb.com/javascript-seo-training/). See [full sources](javascript-seo-audit/references/sources.md).
+Technical references include [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics). See [full sources](javascript-seo-audit/references/sources.md) and the [developer ticket template](javascript-seo-audit/references/developer-ticket-template.md).
 
 Released under the [MIT License](LICENSE). Third-party resources remain subject to their own terms.
