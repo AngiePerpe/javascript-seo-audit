@@ -10,4 +10,4 @@
 - **Acceptance criteria:** Make the retest objective and measurable. Example: All 10 sampled cards have usable href values in the rendered DOM.
 - **Validation / deployment:** Retest on staging and production, then check Google tools as needed. Example: Run crawl again and compare link counts after release.
 - **Priority logic:** Critical: important pages inaccessible. High: key signals affected. Medium: partial/templates. Low: refinement. Example: Adjust based on impact, extent and business importance.
-- **Original Resource:** Developer ticket example form Gray Dot Co Example: https://docs.google.com/document/d/12cdj9j14j1cPNd9_otDMpspX7oFzJMcuqKrI0x07aB4/edit?usp=sharing 
+- **Original developer ticket template:** https://github.com/AngiePerpe/javascript-seo-audit/blob/main/javascript-seo-audit/references/developer-ticket-template.md
