@@ -52,7 +52,7 @@ The earlier repository snapshot is retained in the [archive branch](https://gith
 
 ## Credits and sources
 
-Created by [Angie Perperidou](https://www.linkedin.com/in/angieperpe/). Find practical marketing guides at [What Works in Marketing](https://whatworksinmarketing.substack.com/).
+Created by [Angie Perperidou](https://www.linkedin.com/in/angieperpe/). Find practical marketing guides at [What Works in Marketing](https://angieperpe.substack.com/).
 
 Technical references include [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) and [Sitebulb's JavaScript SEO training](https://sitebulb.com/javascript-seo-training/). See [full sources](javascript-seo-audit/references/sources.md).
 
