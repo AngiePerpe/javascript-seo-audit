@@ -155,14 +155,3 @@ How to use: Use Google's troubleshooting guide when content, links or metadata a
 Limit: Explains possible causes and solutions. You still need to test the affected URLs.
 
 Link: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
-
-
-## Sitebulb JavaScript SEO Training
-
-Best for: Original free course in the uploaded workbook
-
-How to use: Use as a deeper training reference.
-
-Limit: Training resource, not an audit tool.
-
-Link: https://sitebulb.com/javascript-seo-training/
