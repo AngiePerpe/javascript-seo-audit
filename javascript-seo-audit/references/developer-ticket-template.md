@@ -58,4 +58,4 @@ DEFECT - SEO - [Check ID]: [Issue in plain English]
 
 **Evidence needed:** Relevant DOM screenshots and HTML/crawler output from the actual website. This example does not claim that any real site has this problem.
 
-See [JavaScript SEO audit checklist](../checklist.md) for all 30 checks.
+See [JavaScript SEO audit checklist](https://github.com/AngiePerpe/javascript-seo-audit/blob/main/javascript-seo-audit/references/checklist.md) for all 30 checks.
