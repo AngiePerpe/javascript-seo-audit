@@ -1,130 +1,59 @@
-# JavaScript SEO Audit
+# JavaScript SEO Audit Manual + AI Skill
 
-Use this skill to make Claude or ChatGPT guide you through a JavaScript SEO audit while you work with the **JavaScript SEO Audit Manual, 2027 Edition (checklist)**.
+A free, practical JavaScript SEO resource by **Angie Perperidou**.
 
-Follow the checklist to document your steps, see which tools you need, and understand how to use them. The skill helps you understand each check, review evidence, record findings, and write clear tickets for developers.
+The manual contains 30 audit checks, step-by-step instructions, a glossary, tools and resources, a findings tracker and developer handoff guidance. The companion Skill helps you work through the audit and, where supported, generate reports.
 
-The skill guides Claude or ChatGPT to help you record findings, priorities, and next steps in your checklist. This gives you a ready-made action plan to share with stakeholders and track developers’ progress.
+## Get the latest version
 
-Created by Angie Perperidou ([@AngiePerpe](https://github.com/AngiePerpe)).
+- [Download the Skill ZIP](downloads/javascript-seo-audit.zip)
+- [Download the .skill package](downloads/javascript-seo-audit.skill)
+- [Download the Excel Audit Manual](javascript-seo-audit/assets/JavaScript_SEO_Audit_Manual_2027.xlsx)
+- [Read the Skill instructions](javascript-seo-audit/SKILL.md)
 
-## Start here
+**Two ways to use it:**
 
-1. [Download the skill as a ZIP](https://github.com/AngiePerpe/javascript-seo-audit/raw/refs/heads/main/downloads/javascript-seo-audit.zip).
-2. [Open the checklist](https://docs.google.com/spreadsheets/d/1sPs0p3r5vASQkK__fbLvKV1ECod-VUxj/edit) and make your own copy. You can also use the Excel workbook included in the download.
-3. Add the skill to your assistant using the instructions below.
-4. Open your copy of the checklist alongside the assistant and start with the example request below.
+**Mode 1: Workbook + guided audit.** Download the manual and use the Skill to learn each check, test pages and record evidence yourself.
 
-## What is this skill?
+**Mode 2: AI-assisted audit + reports.** Give the Skill representative URLs and any available Search Console evidence, Screaming Frog or Sitebulb crawl exports. It runs checks supported by the actual environment and can create an Excel results workbook, a standalone HTML report, and developer tickets from evidence-backed findings.
 
-A skill is a set of instructions and supporting files that teaches an AI assistant how to carry out a task. This one gives it the audit steps, testing guidance, definitions, and ticket templates for JavaScript SEO.
+Checks that cannot be completed stay **Needs review** or **Pending**. The Skill never promises full browser automation, Google indexing access, or a full audit without evidence.
 
-It is for marketers, SEOs, website owners, and developers who want to understand what to check and how to explain their findings.
+## Install in Claude
 
-## How the checklist and skill work together
+1. Download the [Skill ZIP](downloads/javascript-seo-audit.zip).
+2. In a Claude environment that supports custom Skills, use its Skills upload setting to install the ZIP.
+3. Enable file creation/code execution if offered and if you want downloadable reports.
+4. Ask: **Use the JavaScript SEO Audit Skill to audit my website. Help me choose 4–5 representative URLs and ask what crawl or Search Console data I have.**
 
-The checklist contains the checks, testing instructions, and space to record your results. Keep it open so you can read the check the assistant refers to and follow the steps.
+Claude's available settings and tools depend on your plan and environment. Pasting this repository URL into a chat does **not** guarantee automatic installation.
 
-The assistant guides you through it, one section at a time. It explains unfamiliar terms, helps interpret the evidence you provide, and helps you decide what needs fixing or further investigation. You do not need to read the entire manual before starting.
+## Install in Codex
 
-If Claude or ChatGPT has access to edit your checklist, it can record the findings directly. Otherwise, it provides the entries for you to add.
+Install the `javascript-seo-audit` folder, including its `SKILL.md`, `references`, `scripts`, and `assets`, through your supported Codex skill workflow. The ZIP contains the same files.
 
-The online checklist and the included Excel workbook are separate copies. Changes do not automatically carry over between them.
+## What the outputs include
 
-## A look inside the checklist
+- **Excel results:** 30 checks with status, URLs, test method, evidence, coverage limits and confirmed findings.
+- **HTML report:** a standalone manager/client presentation with coverage, findings, an Excel download and copy-ready ticket buttons.
+- **Developer tickets:** confirmed issues with affected URLs, evidence, expected results and acceptance criteria.
 
-Use these tabs alongside Claude or ChatGPT as you work through the audit. Click a screenshot to view it at full size.
+The output generator is in [scripts/generate_reports.py](javascript-seo-audit/scripts/generate_reports.py). It produces reports from an audit JSON. It **does not** crawl websites or verify a finding by itself.
 
-### Follow the audit checks
+## Technical limitations
 
-The **Audit Checklist** tab shows what to check, how to test it, and what a passing result looks like. The skill guides you through those checks and helps explain the evidence.
+Initial HTML is not the same as the browser DOM or Google's rendered page. A JavaScript difference is not automatically an SEO defect. A successful live test does not guarantee indexing. The tool should say which checks ran, which did not, and why.
 
-[![Audit Checklist tab showing the check IDs, testing steps, and pass criteria](docs/images/audit-checklist.png)](docs/images/audit-checklist.png)
+You do not need to know how to code for Mode 1. In Mode 2, automation depends on access to suitable tools and your approval to use them.
 
-### Record findings and plan the work
+## Previous versions
 
-The **Findings** tab is where you record confirmed issues, expected results, evidence, priorities, and status. Claude or ChatGPT can help turn your findings into entries for this action plan. The row shown here is a fictional example, not a result from a real audit.
+The earlier repository snapshot is retained in the [archive branch](https://github.com/AngiePerpe/javascript-seo-audit/tree/archive/pre-final-2026-12-31).
 
-[![Findings tab showing an example issue, expected result, evidence, priority, and status](docs/images/findings.png)](docs/images/findings.png)
+## Credits and sources
 
-<details>
-<summary>See the tools and testing guidance</summary>
+Created by [Angie Perperidou](https://www.linkedin.com/in/angieperpe/). Find practical marketing guides at [What Works in Marketing](https://whatworksinmarketing.substack.com/).
 
-The **Tools & Learning** tab explains which tools to use, how to use them, and the limitations to keep in mind when reading their results.
+Technical references include [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) and [Sitebulb's JavaScript SEO training](https://sitebulb.com/javascript-seo-training/). See [full sources](javascript-seo-audit/references/sources.md).
 
-[![Tools and Learning tab showing audit tools, instructions, limitations, and resource links](docs/images/tools-and-learning.png)](docs/images/tools-and-learning.png)
-
-</details>
-
-## Detailed guide
-
-I’m preparing a detailed guide on how to use the skill with the checklist. It will be published on [my Substack](https://angieperpe.substack.com/). I’ll add the article link here when it is ready.
-
-## Add the skill to your assistant
-
-### Claude on the web or desktop
-
-1. Download the ZIP linked above. Keep it zipped for upload.
-2. Open **Customize > Skills** in Claude.
-3. Choose **+ > Create skill > Upload a skill**, then select the ZIP.
-4. Turn the uploaded skill on. Enable code execution and file creation in Settings if needed.
-
-If the upload option is missing, check your account or organization settings. See [Claude's current skills instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for details.
-
-### Other assistants
-
-Use your assistant's supported skill installer and select the whole `javascript-seo-audit` folder from this repository. Keep its references and workbook together. Uploading the ZIP into an ordinary chat is different from installing it as a reusable skill.
-
-A [download with the .skill extension](https://github.com/AngiePerpe/javascript-seo-audit/raw/refs/heads/main/downloads/javascript-seo-audit.skill) is also available for assistants that accept that format. It contains the same files as the ZIP.
-
-## Start your audit
-
-After adding the skill, open a new chat and say:
-
-> Use the javascript-seo-audit skill to help me audit my website: [your website URL]. I have the checklist open. Start by helping me choose which pages to check, then guide me through the checks one section at a time. Explain unfamiliar terms as we go.
-
-The assistant will ask about your website, the page types you want to check, and whether you have Google Search Console access. Search Console is Google's tool for checking how your site appears in Search.
-
-You can also ask for a specific check or a retest:
-
-> Help me compare the page's original HTML with what appears after JavaScript runs. Tell me what evidence you need before we call anything an issue.
-
-> A developer has fixed this issue. Help me repeat the relevant checks and record the result.
-
-## What you will work through
-
-The 30 checks cover rendering, indexing, links, content, images, structured data, international signals, performance, and checks after a fix.
-
-Record a result for each check: **Pass**, **Issue**, **Needs review**, **Pending**, or **N/A**. The assistant helps you prioritize confirmed problems and prepare developer tickets with evidence and clear retest steps.
-
-Some checks need you to open a browser or run a Google test and share the result. The skill does not give the assistant access to your accounts. If it cannot run a test itself, it should explain what you need to do.
-
-## Do I need coding knowledge?
-
-You can follow the guided audit without writing code. Some checks involve inspecting HTML or using browser tools; the assistant explains what to look for.
-
-An optional Python checker takes a first look at the HTML a website sends before JavaScript runs. You do not need to run it to use the checklist. [Read the technical details](javascript-seo-audit/README.md) if you want to use it.
-
-## What is included?
-
-- The skill instructions and six reference guides.
-- The 2027 Excel workbook with the checklist, findings log, tools, glossary, developer handoff, and sources.
-- The optional Python checker.
-
-## A note on results
-
-A difference between the original and rendered page is a reason to investigate. It is not automatically an SEO problem. Keep evidence of what you tested; passing the checks does not guarantee indexing or more traffic.
-
-## About the author
-
-Created by **Angie Perperidou (AngiePerpe)**. [Connect with me on LinkedIn](https://www.linkedin.com/in/angieperpe/).
-
-## Sources and license
-
-The manual draws on Google's official JavaScript SEO documentation and Sitebulb's JavaScript SEO training. [See the sources](javascript-seo-audit/references/sources.md).
-
-Original code, skill instructions, reference text, and the included workbook are available under the [MIT License](LICENSE). You may use, modify, and redistribute them, including commercially, while retaining the copyright and license notice. Linked third-party resources keep their own terms.
-
-## If this helps you
-
-The skill and checklist are free. Use them, adapt them, and share them under the MIT license. If you find them useful, a link back to [my newsletter](https://angieperpe.substack.com/) is appreciated.
+Released under the [MIT License](LICENSE). Third-party resources remain subject to their own terms.

@@ -1,0 +1,21 @@
+{
+  "site": "https://example.test",
+  "date": "2027-12-30",
+  "mode": "AI-assisted demo",
+  "checks": [
+    {
+      "id": "A03", "name": "Compare initial HTML with rendered DOM", "status": "Needs review",
+      "url": "https://example.test/product", "test_method": "Initial HTML only",
+      "evidence": "No rendered DOM test performed", "notes": "Illustrative demo, not a real finding"
+    },
+    {
+      "id": "A08", "name": "Check canonical URLs", "status": "Issue",
+      "url": "https://example.test/product", "test_method": "Initial and rendered HTML inspection",
+      "evidence": "DEMO ONLY: canonical changed from product to category in sample HTML",
+      "issue": "DEMO ONLY: Product URL canonicalizes to category after rendering",
+      "priority": "High", "recommendation": "Preserve the intended product canonical after JavaScript runs",
+      "acceptance_criteria": "DEMO ONLY: All 10 sampled product URLs keep a self-referencing canonical in the rendered HTML",
+      "verified_by": "Fictional example"
+    }
+  ]
+}

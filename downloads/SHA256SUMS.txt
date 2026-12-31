@@ -1,2 +1,2 @@
-2dd7312a04a62b2479ccafcea6ea5612c48f31a9070c341f5b21ab5dd45b031f  javascript-seo-audit.skill
-2dd7312a04a62b2479ccafcea6ea5612c48f31a9070c341f5b21ab5dd45b031f  javascript-seo-audit.zip
+64951e85e2c6564596f789dbae9a9bec47056ad7aa300553dbc8c8d4a5a9cb59  javascript-seo-audit.zip
+64951e85e2c6564596f789dbae9a9bec47056ad7aa300553dbc8c8d4a5a9cb59  javascript-seo-audit.skill

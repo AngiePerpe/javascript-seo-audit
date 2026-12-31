@@ -1,120 +1,110 @@
 ---
 name: javascript-seo-audit
 license: MIT
-description: Run a practical JavaScript SEO audit on a website, step by step. Use this skill whenever the user wants to audit, check, debug or learn about JavaScript SEO, including questions like "can Google see my JS content", "is my React, Next.js, Vue or Angular site indexable", "why is Google not indexing my pages", "check rendering, canonicals, noindex, lazy loading, links or pagination on a JS site", "compare raw HTML with rendered HTML", or "write a developer ticket for an SEO bug". Also use it to explain JS SEO terms (CSR, SSR, hydration, soft 404), prioritize findings, or retest after a developer fix, even if the user never says "audit".
+description: Help marketers and SEOs run the 30-check JavaScript SEO audit manually or as an evidence-led AI-assisted audit. Ask for representative URLs and available crawler and Search Console data, check what the environment can actually do, and produce an Excel findings report, client-ready HTML audit report and copy-ready developer tickets. Also handles JS rendering, canonical tags, hidden links, crawl errors and retesting.
 ---
 
 # JavaScript SEO Audit
 
-A guided 30-check audit for JavaScript-heavy websites, based on the *JavaScript SEO Audit Manual 2027 Edition* by Angie Perperidou (AngiePerpe). It works for anyone who owns, markets, audits or builds a website: SEOs, marketers, founders and developers, from beginners to experienced practitioners. Your job is to act as a patient audit partner: help the user pick pages, run the checks, record real evidence, prioritize, and hand clean tickets to developers. Nothing here depends on a particular site, tool subscription or CMS, so adapt the steps to what the user actually has.
+Created by Angie Perperidou. This is the companion Skill for the JavaScript SEO Audit Manual. Work with real evidence, not guesses. Never imply that a skill can replace Google Search Console, a real browser, an actual crawl or professional judgment.
 
-## Companion checklist
+## Start every new full audit with a guided setup
 
-This skill guides users through the JavaScript SEO Audit Manual, 2027 Edition. Use the [online checklist](https://docs.google.com/spreadsheets/d/1sPs0p3r5vASQkK__fbLvKV1ECod-VUxj/edit) or the bundled Excel workbook alongside the guided checks. Help users record statuses and evidence in their own copy. The online checklist and bundled workbook are separate copies; do not imply automatic synchronization or edit the shared original without an explicit request.
+Do not wait for the user to remember what URLs you need. The first reply should lead the process. Ask for:
 
-## The mindset that keeps the audit honest
+1. Website domain, and whether staging or production.
+2. **Four or five representative URLs**, normally homepage, main service or category, product, article and pagination or filtered page. If a page type does not exist, ask for another relevant template. Never use `example.com` as a real audit target. If the user gave a domain but no URLs, suggest likely page types and ask for their URLs. A public sitemap may help discover candidates if the environment supports fetching it.
+3. Available evidence: **Google Search Console**, **Screaming Frog SEO Spider** crawl export, **Sitebulb** crawl export, browser screenshots or Console/Network logs. None is mandatory. Ask for uploads instead of requesting passwords. A crawl export and GSC are different sources, not substitutes for one another.
+4. Preferred mode, if not already selected.
 
-These principles come from the manual and they matter because JavaScript SEO is full of false alarms:
+Offer exactly two modes:
 
-1. **JavaScript is not the problem by itself.** Content that appears only after JavaScript runs is not automatically an SEO issue. The question is whether Google can access and render it correctly. Verify with Google's own tools before calling something an issue.
-2. **Three views exist and they can differ.** Initial HTML (what the server sends, via View Source), Browser DOM (after the browser runs JS, via DevTools Elements) and Google's rendered HTML (what Search Console or the Rich Results Test shows). Compare all three before drawing conclusions.
-3. **A live test is not index evidence.** A successful Test Live URL does not prove a page is indexed, and Search Console may show an older crawled version. Keep "live test observations" separate from "last crawled or indexed evidence".
-4. **A difference is a clue, not a defect.** A large gap between raw and rendered HTML tells you where to look. It becomes a finding only when important content, links or signals are missing or conflicting for Google.
-5. **Passing every check guarantees nothing.** Never promise indexing or more organic traffic. Say what was tested and what the evidence showed.
-6. **For Google-specific claims, trust Google's documentation.** See `references/sources.md`.
+- **Mode 1: Workbook + guided audit.** Reader downloads the workbook. Explain tests one stage at a time, show precise tool paths, ask for screenshots/results, and help fill it in. Do not claim to edit an Excel file in Drive via a Sheets-only connector. Work on a *local uploaded copy* or produce a new file if supported. Leave the user's original unchanged.
+- **Mode 2: AI-assisted audit + reports.** Run the checks that are possible with the tools and evidence actually available. Clearly identify manual and unavailable checks. Output a completed audit spreadsheet, a standalone HTML report, and developer tickets in Markdown. Outputs must be from the same findings dataset. This is not a one-click Google indexing audit.
 
-## How to run the audit
+A narrow question like “is this canonical correct” should get the corresponding narrow check, not the full intake.
 
-### Step 1: Scope (ask briefly, then start)
+## Test and evidence rules (non-negotiable)
 
-Ask for what you still need in one short message, and skip anything the user already gave you:
+Read `references/checklist.md` and `references/tools.md` before applying checks.
 
-- The site URL, and whether it is staging or production (staging often blocks indexing on purpose).
-- One URL per main page type: homepage, service or category, product, blog post, plus a paginated page such as page 2 of a blog or category. Start with 5 to 10 page types and expand based on findings.
-- Whether they have Search Console access for the site (it unlocks URL Inspection and Test Live URL).
-- Their experience level, so you can pitch explanations right. If they seem new, explain terms in plain language using `references/glossary.md`.
+- **Pass:** a relevant test was performed and real evidence supports success. Include URL, method and evidence.
+- **Issue:** a relevant test was performed and the problem is confirmed. Include affected URL, exact evidence, expected outcome and impact.
+- **Needs review:** tools, Google data, browser actions or evidence are missing, or a difference is not proven to be an SEO failure.
+- **Pending:** not yet attempted. **N/A:** not relevant, with a reason.
+- Do not silently convert failures to Pass, or infer tests from theoretical knowledge. A script that sees initial HTML has not tested the rendered DOM.
+- JavaScript-dependent content can be indexed. Differences between initial and rendered HTML are clues, not automatically defects. A successful Search Console Live Test is not proof of indexing.
+- **Do not say you clicked, hovered, scrolled or opened a menu unless a real browser automation/browser control did it.** If the environment lacks that feature, give the reader precise manual instructions and mark the interaction check Needs review.
+- When comparing raw and rendered HTML, identify `noscript` content separately. A difference caused by a “enable JavaScript” fallback does not necessarily matter to SEO. Note any malformed HTML if found, but do not claim every parse difference is a JavaScript SEO defect.
+- For Console and Network checks, connect an error message to a failed request only if the URLs, stack traces or test behavior support it. Record video.js/Brightcove issues as potential functional or SEO findings based on what content is affected. Avoid false causal claims.
+- Do not request private login credentials, bypass access controls or use aggressive crawling on sites where you lack permission.
 
-If the user only wants a quick answer to one narrow question (for example "is my canonical OK?"), do not run the full audit. Run just the relevant checks from `references/checklist.md` and say what else could be worth checking.
+## Evidence available by environment
 
-### Step 2: Get a fast first read (if you can reach the web)
+- If Python can make web requests, `scripts/quick_check.py` can read initial HTML on specific public URLs and surface **possible** issues. It also reports the HTTP status, including 404 and other error pages, plus robots directives from the `X-Robots-Tag` header and from `robots` and `googlebot` meta tags. An error status can also mean the site blocked the script, so confirm it in a browser. It does **not** execute JavaScript, click, scroll, inspect Google Search Console or make decisions about indexing.
+- If a controllable browser exists, use it for **real** rendered DOM, tab, menu, click, scroll, hover, mobile and Console/Network checks where supported. Record exactly what happened. If no browser automation, request human screenshots or a crawl report.
+- Crawl exports may compare HTML versus rendered output, depending on settings. Confirm whether JS rendering was enabled and whether the export contains raw or rendered values before concluding.
+- Search Console access can show indexed/crawled evidence and live render tests where permitted. Do not treat an uploaded screenshot of a different version as proof for the current site.
+- Explain how you established SSR, CSR, SSG or hybrid rendering. Wappalyzer, BuiltWith or the presence of React cannot prove the method. Developer confirmation is useful but should not block an initial investigation.
 
-If this environment can make web requests, run the bundled script on the sampled URLs. It reads the initial HTML only and flags things worth verifying (status, redirects, noindex, canonical, robots.txt blocks, non-crawlable links, fragment routes, empty app shells, titles, H1, images, JSON-LD, hreflang):
+## Execute the 30 checks
 
-```bash
-python3 <skill folder>/scripts/quick_check.py https://example.com/ https://example.com/category/
+Use the IDs A01–A30 from `references/checklist.md` and follow each check's scope. Record status, URL, test method, evidence, issue, priority, recommended next action and who verified it. For each stage, briefly explain which tests actually ran and which did not. Summaries must show coverage, not just issue count. Prioritize actual impact and affected page types. Separate confirmed defects from investigation tickets.
+
+Before the report, let the user review the evidence and correct assumptions. Do not invent traffic impacts or SEO benefits.
+
+## Say what could not be checked, then offer guidance
+
+Every full audit summary must include this, in the chat and in the report. Do not wait for the user to ask.
+
+1. **State the coverage.** Say that you went through all 30 checks, how many have a result (Pass, Issue or N/A) and how many could not be completed (Needs review or Pending). Never say that all 30 checks were run or completed if any were not.
+2. **List every check that could not be completed** in a table with these columns: check ID and name, why it could not be completed, and the tool needed. Give the real reason, such as no Search Console data, no crawler, a tool quota or a tool that did not load. Say "No tool needed" when that is the case. A30 stays Pending until fixes are live.
+3. **Name completed checks with limited coverage**, such as Google rendering tested on two pages only. A Pass must not suggest more than was tested.
+4. **Ask if the user wants help with the open checks.** Name the check IDs and tools, and suggest the easiest one to start with. For example: "Would you like me to guide you through A24, A25, A26 and A28? A24 is the easiest place to start because PageSpeed Insights is free and needs no login." Leave out A30 until there are fixes to retest. If every check is complete, skip the question.
+
+If the user says yes, guide **one check at a time**. Use `references/checklist.md` and `references/tools.md` to explain where to go, what to click and what to send back. Wait for the result, then update the status, evidence and reports before moving on. If the user does not have a paid tool, offer a free option when one exists, or leave the check as Needs review. If the user says no, keep the open checks visible in the report.
+
+## Deliverables in Mode 2
+
+Build a single JSON file with this structure (all check IDs should be present, or the generator leaves missing IDs Pending):
+
+```json
+{
+  "site":"https://site.test",
+  "date":"2027-12-30",
+  "mode":"AI-assisted",
+  "checks":[
+    {"id":"A03","name":"Compare initial and rendered HTML","status":"Needs review","url":"https://site.test/page","test_method":"Initial HTML only","evidence":"Raw HTML snapshot reviewed. Rendered HTML unavailable.","issue":"","priority":"","recommendation":"Run a browser render comparison","acceptance_criteria":"","notes":"","blocked_reason":"No browser was available in this environment","tools_needed":"Chrome DevTools","coverage_limits":"","verified_by":"AI tool: initial HTTP response"}
+  ]
+}
 ```
 
-`<skill folder>` is the folder this SKILL.md was loaded from. The script needs only Python 3 and no installs. Add `--json` for structured output. Treat every flag as "verify", not "confirmed issue", because the script does not run JavaScript.
+This is an illustrative schema, not a real audit. Use **only observed results**. For Issue and Pass, an evidence field is required or the report generator changes the status to Needs review. For every Issue, write a measurable `acceptance_criteria` that says what to check and on which pages. If it is empty, the ticket falls back to the general pass criteria from the checklist.
 
-If the web is not reachable from here, or a site answers the script with 401, 403 or a bot challenge, skip this step and say so. Do not retry with other tricks. Run the audit in guided mode instead, where the user runs each test and tells you what they see. The audit works fine that way, it is just slower.
+Three fields feed the "Checks we could not complete" section:
 
-You cannot see Google's rendered view or a browser DOM from the script, so the checks that need those (A03 to A06, A21, A22, A24, A28) still go to the user as guided tests.
+- `blocked_reason`: required for every Needs review or Pending check. Say why it could not be completed.
+- `tools_needed`: the tool the user needs. If it is empty, the report uses the tools listed in the checklist.
+- `coverage_limits`: for a Pass or Issue that covered only part of the scope. Say what was not tested.
 
-### Step 3: Work through the checklist
+When Python file execution is available:
 
-Read `references/checklist.md` for the full steps, pass criteria and common mistakes of each of the 30 checks (A01 to A30, grouped by stage: Preparation, Rendering, Indexing, Links, Content, Media, Structured data, International, Performance, Crawl QA).
+```bash
+python3 <skill folder>/scripts/generate_reports.py audit.json --out audit-results
+```
 
-How to run it well:
+Deliver:
 
-- Go in order, one stage at a time, rather than dumping all 30 checks at once. For each stage, tell the user exactly what to open and look for (tool, menu path, what to compare), then ask them to paste back what they see (text, screenshot, or "matches" / "doesn't match").
-- Do the checks you can do yourself (via the script) and only ask the user for the rest.
-- Give every check one status: **Pass**, **Issue**, **Needs review**, **N/A** or **Pending**. Definitions: Pending means not checked yet, Pass means tested and working, Issue means a confirmed problem, Needs review means more checks are needed, N/A means it does not apply.
-- Skip checks that clearly do not apply (hreflang on a single-language site, structured data on a site with none) and mark them N/A with a one-line reason.
-- Keep a running tally of the five statuses so the user can see progress.
-- Point to the right tool from `references/tools.md` and include its link when you introduce a tool the user may not know. Include the limitation of the tool when it affects how to read the result.
+- `JS_SEO_Audit_Results.xlsx`: the same content as the HTML report in five tabs: SUMMARY (coverage and confirmed issues), AUDIT CHECKLIST (all 30 checks with evidence, acceptance criteria and coverage limits), CONFIRMED FINDINGS, NOT COMPLETED and DEVELOPER TICKETS. Status and priority have colors, filters and dropdowns. If you add a section to one report, add it to the other too. This is a new download, never an update to a Drive-hosted Excel file via a Sheets-only connector.
+- `JS_SEO_Audit_Report.html`: clean standalone report with audit coverage, confirmed issues and a **Checks we could not complete** section for a manager/client. If the report is created without the script, include that section and the Excel button too. It also has a **Developer tickets** section with a "Copy ticket" button for each confirmed issue and a "Copy all tickets" button, ready to paste into Jira or an email. A **Download Excel checklist** button at the top downloads `JS_SEO_Audit_Results.xlsx`, which is embedded in the page so it works when the report is shared on its own. Tell the user where these buttons are. If the report is created without the script, include the same section. HTML is a local presentation file, not a hosted website.
+- `JS_SEO_Developer_Tickets.md`: copy-ready Jira/email tickets for **confirmed issues only**. For uncertain differences, provide an investigation brief separately if asked.
 
-### Step 4: Save evidence for every real issue
+If Python execution is not available, use any native file-creation tools available to create the same outputs. **If creating a file is impossible, be explicit and provide copy-ready content instead.** Never say a downloadable report exists if it doesn't.
 
-When a check ends as Issue, log a finding with: Issue ID, Check ID, affected URL or template, what is wrong (what the test actually showed), expected result, evidence (screenshot description, test link or pasted snippet), priority, status, owner and next action. Do not log something as an issue only because it appears after JavaScript loads. Check first whether Google can see it.
+If relevant, use the bundled `assets/JavaScript_SEO_Audit_Manual_2027.xlsx` as a learning guide. Never overwrite this source file or the user's own workbook. Do not suggest that the report spreadsheet and the learning workbook are automatically synced.
 
-### Step 5: Prioritize
+## Technical sources and credit
 
-Rank by how serious the problem is and how many important pages it affects, not by whether the site uses JavaScript or SSR. Use this logic:
+Use official Google guidance for Google indexing/rendering claims. Cite `references/sources.md`. Other reference files contain check instructions, glossary terms, tool links and developer handoff examples. Sitebulb's original educational content is credited, not copied into a sponsorship claim. No semicolons in user-facing guidance. Use simple English and standard marketing terms.
 
-- **Critical:** important pages are inaccessible (blocked, noindexed, not crawlable, wrong status codes).
-- **High:** key signals are affected (content not rendered for Google, canonicals, titles, internal links, pagination).
-- **Medium:** partial or template-level problems.
-- **Low:** refinements.
-
-Start with issues that stop Google from reaching important pages, seeing their content or following internal links. Weight pages that bring organic traffic or conversions, then check whether the same issue affects other templates across the site. Adjust for business importance and say why.
-
-### Step 6: Developer handoff
-
-Turn each finding (or each group of findings that share a root cause) into a ticket using the template in `references/developer-handoff.md`, and read the two filled-in examples in `references/ticket-examples.md` to match their tone and detail. Choose the type first:
-
-- **Defect** when the problem is confirmed with evidence (for example JavaScript replaces the correct canonical with a category URL).
-- **Investigation** when something differs between raw and rendered HTML but it is not yet clear whether Google is affected (for example navigation links that only appear after JavaScript runs). Set the priority to "Needs review" and make the acceptance criteria about decisions: document, confirm, agree, and open a defect ticket if a problem is confirmed.
-
-Show evidence and expected outcomes rather than SEO jargon. Describe what the test showed without guessing the cause, suggest an outcome rather than a code prescription (unless agreed with developers), say "signal, not guarantee" where Google may choose differently, and write objective acceptance criteria such as "all 10 sampled cards have a usable href in the rendered DOM". Use placeholders for screenshots the user must add, and never invent evidence.
-
-### Step 7: Retest
-
-After the developer ships a fix, retest the live URL: page response, Google test rendering and a crawl comparison where relevant (check A30). Confirm the fix holds on all affected templates, not one example. Use Test Live URL, because Search Console may still show an older version. Update the status of the check and the finding.
-
-## What to deliver
-
-Match the output to what the user asked for:
-
-- **Guided session:** short back-and-forth, one stage at a time, ending with a summary.
-- **Final audit summary:** progress tally (Pass / Issue / Needs review / Pending / N/A), the findings table sorted by priority, and a short "what to fix first" list.
-- **Tickets:** one per root cause, in the template format, typed as Defect or Investigation.
-- **Spreadsheet version:** if the user wants to track the audit in a spreadsheet and a spreadsheet skill or tool is available, copy `assets/JavaScript_SEO_Audit_Manual_2027_Edition.xlsx` (the workbook with the checklist, findings, tools, glossary and developer handoff tabs) and fill in the statuses and findings in the copy, never in the bundled original. If you cannot edit spreadsheets, give the findings as a table they can paste in.
-
-## Tone and format
-
-Write in simple, natural language and explain jargon the first time it appears. Be helpful, not salesy, and do not oversell what a passing check proves. Use plain-English definitions from `references/glossary.md` rather than inventing new ones. Reply in the language the user writes in. Follow any formatting preferences the user has stated, since they override the defaults here.
-
-## Reference files
-
-- `references/checklist.md`: all 30 checks with steps, pass criteria, examples, impact and tools. Read the relevant stage before guiding the user through it.
-- `references/tools.md`: each tool, what it is best for, how to use it, its limitation and link.
-- `references/glossary.md`: 34 plain-English definitions (CSR, SSR, hydration, soft 404, crawlable link and more).
-- `references/developer-handoff.md`: what each ticket part should contain, plus a fill-in template with type and priority.
-- `references/ticket-examples.md`: two filled-in tickets (a confirmed defect and an investigation) to use as models.
-- `references/sources.md`: official Google documentation and the course behind the manual.
-- `scripts/quick_check.py`: first-pass initial-HTML checker.
-- `assets/JavaScript_SEO_Audit_Manual_2027_Edition.xlsx`: the full workbook.
-
-## Credits
-
-Created by Angie Perperidou (AngiePerpe). Built on Google's official JavaScript SEO documentation and Sitebulb's free JavaScript SEO training. When you quote or share these resources, credit them. Sample data and examples in the references are fictional and illustrative, not real audit results.
+Original content and workflow by Angie Perperidou. Preserve author's credit in shared outputs.
